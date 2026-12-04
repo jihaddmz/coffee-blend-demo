@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Crema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: slow, velvety, premium café — few hues, lots of air.
+   IDEA: the page is a single pour; scrolling plays the pour frame by frame.
+   PICTURE: full-bleed scroll-scrubbed hero video (hero.mp4), SVG ribbon fallback.
+   COLOUR and TYPE: crema #e8dac6, espresso #1c1411, caramel #b88a5c; Bodoni Moda + Inter.
+   LAYOUT: sticky hero across three acts (Pour, Blend, Moment), then menu, story, visit, footer. */
+:root{color-scheme:light dark;--cream:#e8dac6;--cream2:#f3ebdf;--esp:#1c1411;--esp2:#2a1f1a;--car:#b88a5c;
+ --bg:light-dark(var(--cream2),#141010);--ink:light-dark(var(--esp),#efe4d4);--mute:light-dark(#6d5a4c,#b9a796);--card:light-dark(#fff8ef,#211915)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+em{font-style:italic}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--esp);color:var(--cream);font:500 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.light{background:var(--cream);color:var(--esp)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--car);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);color:var(--cream);mix-blend-mode:difference}
+nav b{font:500 22px "Bodoni Moda",serif;margin-right:auto}
+nav a{text-decoration:none;font-size:14px}
+@media(max-width:700px){nav .lk{display:none}}
+/* hero */
+.hero{height:340vh;position:relative;background:var(--esp)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--cream)}
+.stage video,.stage svg.rib{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,11,.75) 0%,rgba(20,14,11,.2) 55%,transparent);pointer-events:none}
+.act{position:absolute;z-index:2;left:max(5vw,16px);top:50%;transform:translateY(-40%);max-width:min(520px,88vw);opacity:0;transition:opacity .6s,transform .6s}
+.act.on{opacity:1;transform:translateY(-50%)}
+.act small{display:block;font-size:13px;color:var(--car);margin-bottom:14px}
+.act h1{font-size:clamp(44px,7vw,92px);text-transform:uppercase;letter-spacing:-.01em}
+.act h1 em{text-transform:none;display:block}
+.act p{max-width:38ch;margin:18px 0 26px;color:#d9c9b4}
+.quote{position:absolute;z-index:2;right:max(5vw,16px);top:30%;width:220px;font-size:13px;color:#d9c9b4}
+.quote::before{content:"\201C";display:block;font:90px/0.6 "Bodoni Moda",serif;color:var(--car)}
+@media(max-width:900px){.quote{display:none}}
+.bar{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(232,218,198,.18)}
+.bar div{padding:16px max(2vw,12px);font-size:13px;color:#a8957f;transition:color .4s}
+.bar div b{display:block;font:500 clamp(16px,2vw,24px) "Bodoni Moda",serif;text-transform:uppercase}
+.bar div.on{color:var(--cream);box-shadow:inset 0 2px var(--car)}
+.hint{position:absolute;z-index:2;left:50%;bottom:90px;translate:-50%;font-size:12px;color:#a8957f;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+/* sections */
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.band h2{font-size:clamp(34px,4.5vw,52px)}
+.lead{color:var(--mute);max-width:60ch;margin:14px 0 40px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.item{background:var(--card);border-radius:22px;padding:26px;display:grid;gap:10px}
+.cup{height:180px;border-radius:16px;background:radial-gradient(circle at 50% 120%,var(--car),transparent 60%),var(--cream);display:grid;place-items:center}
+:root[data-theme=dark] .cup{background:radial-gradient(circle at 50% 120%,var(--car),transparent 60%),var(--esp2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cup{background:radial-gradient(circle at 50% 120%,var(--car),transparent 60%),var(--esp2)}}
+.item h3{font-size:24px}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item .price{white-space:nowrap;font-weight:600}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.story .pic{aspect-ratio:4/5;border-radius:28px;background:var(--esp);overflow:hidden}
+.stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px}
+.stats b{display:block;font:500 40px "Bodoni Moda",serif}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+.visit{background:var(--esp);color:var(--cream)}
+.visit .lead{color:#c8b59f}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.vgrid h3{font-size:22px;margin-bottom:8px;color:var(--car)}
+.vgrid p{margin:0;color:#d9c9b4}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+input{flex:1 1 240px;min-height:44px;border-radius:99px;border:1px solid #5a4638;background:transparent;color:var(--cream);padding:0 20px;font:16px Inter,sans-serif}
+#ok{width:100%;color:var(--car);margin:4px 0 0;min-height:1.5em}
+footer{background:#120d0b;color:#8f7d6c;font-size:13px;padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){.act,.bar div{transition:none}.hint{animation:none}}
+</style>
+</head>
+<body>
+<nav><b>Maison Crema</b><a class="lk" href="#menu">Menu</a><a class="lk" href="#story">Story</a><a class="lk" href="#visit">Visit</a><a class="btn light" href="#visit">Order</a></nav>
+
+<section class="hero" id="hero">
+ <div class="stage">
+  <svg class="rib" id="rib" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <radialGradient id="bgG" cx="70%" cy="40%" r="80%"><stop offset="0" stop-color="#4a3427"/><stop offset="1" stop-color="#140e0b"/></radialGradient>
+    <linearGradient id="choc" x1="0" x2="1"><stop offset="0" stop-color="#2b170e"/><stop offset=".45" stop-color="#8a4a26"/><stop offset=".55" stop-color="#c98a55"/><stop offset="1" stop-color="#3a1e11"/></linearGradient>
+    <linearGradient id="milk" x1="0" x2="1"><stop offset="0" stop-color="#cdb79c"/><stop offset=".5" stop-color="#fff7ea"/><stop offset="1" stop-color="#d9c4a8"/></linearGradient>
+   </defs>
+   <rect width="1600" height="900" fill="url(#bgG)"/>
+   <ellipse cx="1080" cy="760" rx="300" ry="46" fill="#000" opacity=".35"/>
+   <g id="spin" style="transform-origin:1080px 440px">
+    <path d="M700 620 C860 300,1300 700,1420 300" fill="none" stroke="url(#choc)" stroke-width="70" stroke-linecap="round"/>
+    <path id="mk" d="M760 260 C900 520,1200 200,1380 560" fill="none" stroke="url(#milk)" stroke-width="40" stroke-linecap="round" opacity="0"/>
+   </g>
+  </svg>
+  <video id="vid" muted playsinline preload="auto" src="hero.mp4" hidden></video>
+
+  <div class="act on"><small>The pour</small><h1>Let flavour <em>flow</em></h1><p>Single-origin espresso, poured slow and finished by hand. Scroll to follow the cup.</p><a class="btn light" href="#menu">See the menu →</a></div>
+  <div class="act"><small>The blend</small><h1>Milk meets <em>crema</em></h1><p>Cold milk folds into a double shot over clear ice, a marble you can watch settle.</p><a class="btn light" href="#menu">Iced drinks →</a></div>
+  <div class="act"><small>The moment</small><h1>Made to <em>linger</em></h1><p>Ten minutes, one glass, no rush. Find a seat at the bar or take it with you.</p><a class="btn light" href="#visit">Find us →</a></div>
+
+  <div class="quote">Every cup is pulled to order and timed by taste, not by clock.</div>
+  <div class="hint">Scroll</div>
+  <div class="bar"><div class="on"><small>Section 1</small><b>The pour</b></div><div><small>Section 2</small><b>The blend</b></div><div><small>Section 3</small><b>The moment</b></div></div>
+ </div>
+</section>
+
+<section class="band" id="menu"><div class="wrap">
+ <h2>The menu</h2>
+ <p class="lead">A short list, made well. Oat, almond and whole milk at no extra cost.</p>
+ <div class="menu" id="menuList"></div>
+ <p class="lead" style="margin:20px 0 0;font-size:13px">Sample menu and prices; replace with your own.</p>
+</div></section>
+
+<section class="band" id="story"><div class="wrap story">
+ <div class="pic"><svg viewBox="0 0 400 500" width="100%" height="100%" aria-hidden="true"><rect width="400" height="500" fill="#2a1f1a"/><ellipse cx="200" cy="430" rx="140" ry="22" fill="#000" opacity=".4"/><path d="M120 190 h160 l-14 230 a10 10 0 0 1-10 10 h-112 a10 10 0 0 1-10-10z" fill="#e8dac6" opacity=".18" stroke="#e8dac6" stroke-opacity=".5"/><path d="M128 300 h144 l-7 120 a8 8 0 0 1-8 8 h-114 a8 8 0 0 1-8-8z" fill="#6b3a1f"/><path d="M128 300 c40 -30 100 30 144 0 l-3 50 c-50 20 -90 -30 -138 0z" fill="#e8dac6" opacity=".85"/><rect x="160" y="240" width="40" height="40" rx="6" fill="#fff" opacity=".35" transform="rotate(18 180 260)"/><rect x="210" y="255" width="36" height="36" rx="6" fill="#fff" opacity=".3" transform="rotate(-12 228 273)"/></svg></div>
+ <div>
+  <h2>Small roaster, slow bar</h2>
+  <p class="lead" style="margin-bottom:0">We roast twice a week in small batches and serve every drink in glass, so you can see the layers before you stir them. The bar is short on purpose: fewer drinks, each one dialled in daily.</p>
+  <div class="stats"><div><b>2×</b><span>roasts a week</span></div><div><b>6</b><span>drinks on the bar</span></div><div><b>18 g</b><span>in every double</span></div></div>
+ </div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap">
+ <h2>Come by</h2>
+ <p class="lead">Walk-ins welcome. Leave your email and we'll tell you when a new roast lands.</p>
+ <div class="vgrid">
+  <div><h3>Address</h3><p>12 Roastery Lane<br>Old Town</p></div>
+  <div><h3>Hours</h3><p>Mon–Fri 7:00–18:00<br>Sat–Sun 8:00–16:00</p></div>
+  <div><h3>Contact</h3><p>hello@maisoncrema.example<br>+00 000 000 000</p></div>
+ </div>
+ <form id="news"><input id="em" type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn light">Notify me</button><p id="ok" role="status"></p></form>
+</div></section>
+
+<footer><span>© Maison Crema</span><span>Sample address and contact details.</span></footer>
+
+<script>
+{
+const menu=[
+ ["Velvet latte","$5.20","Double shot, steamed milk, a slow microfoam pour."],
+ ["Iced marble","$5.80","Espresso over ice and cold milk, served unstirred."],
+ ["Cortado","$4.40","Equal parts espresso and warm milk. Short and round."],
+ ["Mocha ribbon","$6.10","Dark chocolate ganache folded through a flat white."],
+ ["Cold brew","$4.90","Steeped 18 hours, poured over a single clear cube."],
+ ["Espresso","$3.20","Today's single origin, pulled to taste."]];
+const cup='<svg width="90" height="110" viewBox="0 0 90 110" aria-hidden="true"><path d="M10 10h70l-7 92a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6z" fill="none" stroke="#b88a5c" stroke-width="2"/><path d="M14 52h62l-4 50a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5z" fill="#6b3a1f"/><path d="M14 52c18-10 40 10 62 0l-1 14c-22 8-40-12-60 0z" fill="#e8dac6"/></svg>';
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+document.getElementById('menuList').innerHTML=menu.map(([n,p,d])=>`<div class="item"><div class="cup">${cup}</div><div class="row"><h3>${esc(n)}</h3><span class="price">${esc(p)}</span></div><p>${esc(d)}</p></div>`).join('');
+
+const hero=document.getElementById('hero'),vid=document.getElementById('vid'),rib=document.getElementById('rib'),
+ spin=document.getElementById('spin'),mk=document.getElementById('mk'),
+ acts=[...document.querySelectorAll('.act')],tabs=[...document.querySelectorAll('.bar div')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let useVid=false,want=0,ticking=false;
+vid.addEventListener('loadedmetadata',()=>{useVid=true;vid.hidden=false;rib.style.display='none';update()});
+vid.addEventListener('error',()=>{useVid=false});
+
+function progress(){const r=hero.getBoundingClientRect(),run=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/run))}
+function update(){
+ ticking=false;
+ const p=progress(),i=Math.min(2,Math.floor(p*3));
+ acts.forEach((a,k)=>a.classList.toggle('on',k===i));
+ tabs.forEach((t,k)=>t.classList.toggle('on',k===i));
+ if(useVid&&vid.duration){want=p*(vid.duration-0.05);if(Math.abs(vid.currentTime-want)>0.03)vid.currentTime=want}
+ else if(!reduce){spin.style.transform=`rotate(${p*220}deg) scale(${1+p*.15})`;mk.setAttribute('opacity',Math.max(0,(p-.3)*2).toFixed(2))}
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',update);
+update();
+
+document.getElementById('news').addEventListener('submit',e=>{e.preventDefault();
+ document.getElementById('ok').textContent='Thanks, you are on the list. (Demo form: nothing was sent.)';e.target.reset()});
+}
+</script>
+</body>
+</html>
